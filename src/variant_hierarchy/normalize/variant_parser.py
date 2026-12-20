@@ -208,11 +208,6 @@ def parse_fusion_variant(
     n_gene = gene_norm(gene)
     var_type = get_normalized_mechanism(variant, location="Gene", variant_class=variant_class)
 
-    # variant: fusion, gene: ALK
-    if n_gene and var_type == "fusion":
-        return build_fusion_variant(n_gene)
-
-
     # variant: CDKN2B-AS1-PTPRD fusion, gene: CDKN2B-AS1
     mutil_hyphen_match = re.match(r'^(?P<core>[^\s]+-[^\s]+)\s+fusions?$', variant, re.IGNORECASE)
     if n_gene and mutil_hyphen_match:
@@ -308,6 +303,9 @@ def parse_fusion_variant(
                 return build_fusion_variant(n_g1, g2)
             if n_g2 and g1 in ["?", "v"]:
                 return build_fusion_variant(g1, n_g2)
+    # variant: fusion, gene: ALK
+    if n_gene and var_type == "fusion":
+        return build_fusion_variant(n_gene)
     return None
 
 

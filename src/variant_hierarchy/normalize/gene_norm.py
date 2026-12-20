@@ -76,18 +76,6 @@ def gene_norm_local(q) -> Optional[str]:
     if compact_match:
         return compact_match
 
-    acronym_match = re.search(r"[A-Z0-9]{2,}", text)
-    if acronym_match:
-        acronym = acronym_match.group()
-        if acronym in symbols:
-            return acronym
-        exact_match = exact_index.get(_exact_key(acronym))
-        if exact_match:
-            return exact_match
-        compact_match = compact_index.get(_compact_key(acronym))
-        if compact_match:
-            return compact_match
-
     return None
 
 
